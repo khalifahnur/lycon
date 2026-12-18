@@ -27,7 +27,7 @@ export default function CardCarousel() {
   const [isMobile, setIsMobile] = useState(false);
 
   const offerings = [
-    
+
     {
       id: 1,
       title: "St. Sebastian Park",
@@ -42,7 +42,7 @@ export default function CardCarousel() {
       description:
         "An upcoming school that blends academics with sports to nurture well-rounded learners and athletes. St. Sebastian Academy will be a hub for excellence, discipline, and opportunity.",
       image: "https://imgur.com/6qo28qJ.jpeg",
-      url: "/st-sebastian-academy",
+      url: "https://www.stsebastiansportsacademy.com/",
     },
     {
       id: 3,
@@ -52,8 +52,16 @@ export default function CardCarousel() {
       image: "/mseal/mseal-team-photo.jpeg",
       url: "https://www.murangaseal.com",
     },
+    {
+      id: 4,
+      title: "Stadi Pass",
+      description:
+        "Tickets for matches, concerts, cinema and more. Pick your seat on an interactive stadium map, pay with M-Pesa or card, and get a secure QR ticket straight to your phone.",
+      image: "/stadipass-hero.jpg",
+      url: "https://www.stadipass.com",
+    },
     // {
-    //   id: 4,
+    //   id: 5,
     //   title: "MSeal Membership & Ticketing System",
     //   location: "Digital Platform",
     //   description:
@@ -123,13 +131,13 @@ export default function CardCarousel() {
         {/* Desktop Grid */}
         <motion.div
           id="get-started"
-          className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"
+          className="hidden md:grid md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8"
           variants={cardVariants}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true }}
         >
-          {offerings.slice(0, 3).map((property) => (
+          {offerings.map((property) => (
             <motion.div key={property.id} variants={item}>
               <PropertyCard itm={property} />
             </motion.div>
@@ -194,9 +202,15 @@ export default function CardCarousel() {
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 function PropertyCard({ itm }: any) {
+  const isExternal = itm.url?.startsWith("http");
+
   return (
     <div className="group cursor-pointer">
-      <a href={itm.url} className="block">
+      <a
+        href={itm.url}
+        className="block"
+        {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      >
         <div className="relative overflow-hidden rounded-lg mb-4 aspect-[4/3]">
           <Image
             src={itm.image}
@@ -204,6 +218,7 @@ function PropertyCard({ itm }: any) {
             className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-110"
             loading="lazy"
             fill
+            sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
           />
         </div>
 

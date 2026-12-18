@@ -23,7 +23,8 @@ const nextConfig = {
         protocol:"https",
         hostname:"imgur.com",
         pathname:"**"
-      }
+      },
+      { protocol: "https", hostname: "www.stadipass.com" },
     ],
   },
 };
